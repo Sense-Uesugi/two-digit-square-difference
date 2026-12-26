@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical preprint below if you use the note or its formal proofs."
+title: "Two-digit square differences in Lean 4"
+authors:
+  - name: "Sense"
+version: "1.0.0"
+repository-code: "https://github.com/Sense-Uesugi/two-digit-square-difference"
+url: "https://github.com/Sense-Uesugi/two-digit-square-difference"
+preferred-citation:
+  type: unpublished
+  title: "Why do 16 and 35 exchange places?"
+  authors:
+    - name: "Sense"
+  year: 2026
+  url: "https://github.com/Sense-Uesugi/two-digit-square-difference/releases/tag/v1.0.0"

@@ -1,0 +1,220 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=23pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,fancyhdr,xcolor}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+\fi
+\newcommand{\notetitle}{Why do 16 and 35 exchange places?}
+\newcommand{\shorttitle}{Differences of digit squares}
+\newcommand{\designation}{A note on differences of digit squares \enspace$\cdot$\enspace Version 1.0}
+\usepackage[unicode,bookmarksopen]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{link}{HTML}{15516A}
+\definecolor{rulecol}{HTML}{75919D}
+\hypersetup{pdftitle={\notetitle},pdfauthor={Sense},pdfsubject={Elementary number theory},colorlinks=true,allcolors=link}
+\newcommand{\repo}{\href{https://github.com/Sense-Uesugi/two-digit-square-difference}{\texttt{Sense-Uesugi/two-digit-square-difference}}}
+\newcommand{\Kirkby}{\href{https://assets.ctfassets.net/pc40tpn1u6ef/file-21885/f4c1658574299b181792f610da714138/18185-5.Book_4_-_square_numbers_2.pdf\#page=7}{\emph{Square Numbers 2}}}
+\newcommand{\Brown}{\href{https://eric.ed.gov/?id=EJ445011}{Sneaky Numbers: A Source of Investigations}}
+\newcommand{\qedmark}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\topic}[1]{\par\addvspace{11pt}\noindent\textbf{#1}\quad\ignorespaces}
+\newcommand{\heading}[2]{\par\addvspace{12pt}\pdfbookmark[1]{#1}{#2}\noindent{\large\bfseries #1}\par\nobreak\vspace{1pt}}
+\newcommand{\titleblock}{\pdfbookmark[1]{\notetitle}{title}\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries \notetitle\par}\vspace{6pt}
+{\large Sense\par}\vspace{2pt}
+{\small\itshape \designation\par}
+\end{center}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .4pt\hfill}}
+\fancyhead[L]{\small\color{link}\shorttitle}
+\fancyhead[R]{\small Sense}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{plain}
+\titleblock
+
+\noindent\textbf{Abstract.}
+The absolute difference of the squares of the digits interchanges
+16 and 35 and fixes 48. We derive these numbers without listing the two-digit
+inputs. Congruences settle the effect of the absolute value. A second
+observation, comparing two expressions for the sum of the numbers, forces
+the units digits of any distinct pair to be consecutive. In other bases, taking the absolute
+value can create extra pairs, even when the two digit sums agree.
+
+\heading{1\quad The question}{question}
+Start with a two-digit number. Multiply the sum of its digits by their
+difference. Can a second application bring us back to the start?
+For \(x=10a+b\), where \(1\le a\le9\) and \(0\le b\le9\), we shall compare the following two rules.
+\[
+ D(x)=(a+b)(b-a)=b^2-a^2,\qquad
+ A(x)=(a+b)|b-a|=|b^2-a^2|.
+\]
+Kirkby~[1] asked which starting values eventually reach zero under
+the absolute rule. Brown~[2] charted the two-digit trajectories, including
+\(16\leftrightarrow35\) and the fixed point \(48\). We ask what forces those
+particular digits. Only returns in one or two steps are at issue here.
+
+\topic{Theorem 1.}\emph{For either \(F=D\) or \(F=A\), the complete list of
+ordered pairs of two-digit decimal numbers with \(F(x)=y\) and \(F(y)=x\) is}
+\[
+                  (16,35),\qquad(35,16),\qquad(48,48).
+\]
+
+\heading{2\quad Does the absolute value matter?}{signs}
+Write \(y=10c+d\). Neither number can have equal digits, since its image
+would be zero. If \(a>b\), then \(A(x)\le a^2<10a\le x\). Both steps
+cannot strictly decrease. Thus the only extra possibility for \(A\), after
+interchanging \(x\) and \(y\) if necessary, is \(b>a\) and \(c>d\). It gives
+\begin{equation}
+ b^2=a^2+10c+d,\qquad c^2=10a+b+d^2. \label{eq:mixed}
+\end{equation}
+Reducing both equations modulo \(2\) gives
+\(a\equiv b+d\equiv c\pmod2\). Now \(c^2\ge10\), so \(c\ge4\). Equality would make \(a\)
+even, giving \(16=c^2\ge20\). Hence \(c\ge5\) and \(b^2\ge51\), so \(b\ge8\).
+
+Since \(a^2\equiv c^2\pmod4\), the second equation gives
+\[
+ b\equiv a^2-2a-d^2\equiv -a^2-d^2\pmod4.
+\]
+Here \(2a(a-1)\) is a multiple of \(4\). Squares modulo \(4\) are \(0\) or \(1\). This excludes \(9\) and forces
+\(b=8\) with \(a,d\) both even. Then \(a\ge2\) and \(c\ge6\), whence
+\[
+ 64=a^2+10c+d\ge4+60+0=64.
+\]
+Equality forces \((a,c,d)=(2,6,0)\). The second equation of
+\eqref{eq:mixed} would give \(36=28\). This rules out the extra possibility.
+\newpage
+\heading{3\quad Why the units digits differ by one}{pair}
+The two rules now agree on every candidate. We have
+\begin{equation}
+        b^2-a^2=10c+d,\qquad d^2-c^2=10a+b. \label{eq:signed}
+\end{equation}
+In particular \(b>a\), \(d>c\) and \(b,d\ge4\). First suppose \(x\ne y\)
+and choose the order so that \(b\ge d\).
+
+The useful quantity is \(x+y\). Starting from \(x\), we may write it as
+\(10a+b+b^2-a^2\). Starting from \(y\) gives the same expression with
+\(c,d\) in place of \(a,b\). Completing the square in each tens digit gives
+\[
+ b(b+1)+25-(a-5)^2=d(d+1)+25-(c-5)^2.
+\]
+In other words,
+\begin{equation}
+ \boxed{\ (b-d)(b+d+1)=(a-5)^2-(c-5)^2.\ } \label{eq:key}
+\end{equation}
+The right side is at most \(16\), whereas an increase of one in the units
+digit changes the product \(b(b+1)\) by at least \(10\) in this range.
+
+Could \(b=d\)? Equation \eqref{eq:key} would force \(a=c\) or \(a+c=10\).
+The first means \(x=y\). For the second, \eqref{eq:signed} gives
+\[
+ 10(a+c)=d(d-1)+c(10-c)\le72+25=97,
+\]
+which is too small. At the other extreme, if \(b-d\ge2\), the left side of
+\eqref{eq:key} is at least \(2(6+4+1)=22\). Thus
+\[
+                       b=d+1.
+\]
+Substituting back, we obtain
+\[
+                 (a-5)^2=2b+(c-5)^2\ge10.
+\]
+Since \(1\le a\le8\), only \(a=1\) is far enough from \(5\). We are left with
+\[
+                        2b+(c-5)^2=16.
+\]
+It follows that \(c-5\) is even. Its square is divisible by \(4\), so \(b\)
+is even and \(d=b-1\) is odd. Now \(c\) and \(d\) are both odd.
+Every odd square is \(1\) modulo \(8\), giving
+\[
+                  8\mid d^2-c^2=x,\qquad 10\le x\le19.
+\]
+The only such multiple of eight is \(16\). Substitution gives both steps.
+\[
+                 6^2-1^2=35,\qquad 5^2-3^2=16.
+\]
+
+\heading{4\quad The fixed point}{fixed}
+For \(x=y\), write \(10a+b=11a+(b-a)\). The equation becomes
+\[
+                   (b-a)(a+b-1)=11a.
+\]
+The prime \(11\) cannot divide \(b-a\), which lies between \(1\) and \(8\).
+Thus \(11\mid a+b-1\). This quantity is positive and less than \(22\),
+so \(a+b=12\). We get \(b-a=a\), hence \(a=4\), \(b=8\).
+Indeed \(8^2-4^2=48\). This completes the proof of Theorem 1.\qedmark
+\newpage
+\heading{5\quad When the digit sums agree in another base}{bases}
+The digits of 16 and 35 sum to different numbers. What if we require
+the sums to agree? In base \(B\ge2\), write \(x=Ba+b\), \(y=Bc+d\)
+with legal digits and \(1\le a<c\). Define \(D_B\) and \(A_B\) by the same
+digit formulas as before. Put \(H=B-1\) and \(S=a+b=c+d\). Then
+\[
+             x=Ha+S,\qquad y=Hc+S,\qquad D_B(x)=S(S-2a).
+\]
+
+\topic{Proposition 2.}\emph{Under the signed rule such pairs exist exactly
+when \(B=4r-1\) for an integer \(r\ge4\). There are
+\(\lfloor(r-2)/2\rfloor\) unordered pairs. Under the absolute rule each
+fixed sum \(S\) allows at most one additional pair. For \(S=B-1\) an
+additional pair exists exactly when \(B=5k+4\) for an integer \(k\ge1\).}
+
+\topic{Proof.}For the signed rule, evaluating \(y-x\) in two ways gives
+\(H(c-a)=2S(c-a)\). Thus \(H=2S\) and the equation \(y=S(S-2a)\)
+reduces to \(2(a+c)=S-1\). Putting \(r=a+c+1\) gives
+\[
+  B=4r-1,\qquad a+c=r-1,\qquad b=2r-1-a,\qquad d=2r-1-c.
+\]
+Conversely, each \(1\le a<c\) with this sum gives legal digits and
+satisfies both equations. The choices are \(1\le a\le\lfloor(r-2)/2\rfloor\).
+For example, in base \(15\) the pair is \((16)_{15}\leftrightarrow(25)_{15}\).
+More generally, taking \(r=2n+2\) shows that for every \(n\ge1\), base
+\(8n+7\) has exactly \(n\) signed pairs with equal digit sums.
+
+For the absolute rule, \(x<y\) forces \(b>a\), since otherwise
+\(A_B(x)\le a^2<Ba\). An additional pair must have \(c>d\). Its equations
+become
+\begin{equation}
+   2Sa+Hc=S(S-1),\qquad -Ha+2Sc=S(S+1). \label{eq:linear}
+\end{equation}
+The determinant \(4S^2+H^2\) is positive. For a given \(B,S\) this leaves
+at most one pair. When \(S=H\), division by \(S\) gives
+\(2a+c=S-1\) and \(2c-a=S+1\). Taking \(k=a\) we obtain
+\[
+ B=5k+4,\qquad (a,b)=(k,4k+3),\qquad(c,d)=(3k+2,2k+1).
+\]
+For every \(k\ge1\) these digits are legal and satisfy \eqref{eq:linear}
+with \(b>a\), \(c>d\), proving the converse.\qedmark
+
+The first case, \(k=1\), has a curious link to the decimal problem.
+\[
+ (17)_9=16,\quad(53)_9=48,\qquad 7^2-1^2=48,\quad 5^2-3^2=16.
+\]
+The integers \(16\) and \(48\) lie in different cycles in base ten. In base nine
+they exchange places under the absolute rule.
+
+\heading{References and verification}{references}
+\begingroup\small
+\noindent[1] D. Kirkby, \Kirkby, Investigation Bank Books 4, Eigen Publications,
+Sheffield (1986), investigation 5, p.~5.\par
+\noindent[2] I. C. Brown, \Brown, \emph{Mathematics in School}
+\textbf{20}(3) (1991), 12--13.\par
+\noindent\textbf{Lean 4.37.1.} Theorem 1 and Proposition 2 are formalised in Lean.\par
+\noindent Proofs and checking instructions are available on GitHub.\\
+\repo.\par
+\noindent\textbf{Authorship.} Sense is the public name of this collaboration.
+A human contributor posed the problem. OpenAI Codex assisted with the
+argument, formalisation and writing. This is a preprint.
+\endgroup
+\end{document}

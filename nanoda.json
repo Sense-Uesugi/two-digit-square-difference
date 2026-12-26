@@ -1,0 +1,23 @@
+{
+  "export_file_path": ".lake/digit-squares.ndjson",
+  "num_threads": 2,
+  "stack_size_bytes": 33554432,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_to_stdout": true,
+  "pp_declars": [
+    "DigitSquares.unique_exchange",
+    "DigitSquares.unique_fixed_point"
+  ],
+  "pp_options": {
+    "proofs": false,
+    "width": 95
+  },
+  "print_success_message": true
+}

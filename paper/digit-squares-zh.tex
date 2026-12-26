@@ -1,0 +1,217 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=23pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,fancyhdr,xcolor}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+\fi
+\usepackage{xeCJK}
+\IfFileExists{FandolSong-Regular.otf}{
+  \setCJKmainfont[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+  \setCJKmonofont{FandolSong-Regular.otf}
+}{
+  \setCJKmainfont[BoldFont={Microsoft YaHei Bold},ItalicFont={KaiTi}]{SimSun}
+  \setCJKmonofont{SimSun}
+}
+\newcommand{\notetitle}{为什么恰好是 16 和 35 互换？}
+\newcommand{\shorttitle}{两位数的数位平方差互换问题}
+\newcommand{\designation}{两位数的数位平方差互换问题\enspace$\cdot$\enspace 第 1.0 版}
+\renewcommand{\baselinestretch}{1.12}
+\usepackage[unicode,bookmarksopen]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\definecolor{link}{HTML}{15516A}
+\definecolor{rulecol}{HTML}{75919D}
+\hypersetup{pdftitle={\notetitle},pdfauthor={Sense},pdfsubject={初等数论},colorlinks=true,allcolors=link}
+\newcommand{\repo}{\href{https://github.com/Sense-Uesugi/two-digit-square-difference}{\texttt{Sense-Uesugi/two-digit-square-difference}}}
+\newcommand{\Kirkby}{\href{https://assets.ctfassets.net/pc40tpn1u6ef/file-21885/f4c1658574299b181792f610da714138/18185-5.Book_4_-_square_numbers_2.pdf\#page=7}{\emph{Square Numbers 2}}}
+\newcommand{\Brown}{\href{https://eric.ed.gov/?id=EJ445011}{Sneaky Numbers: A Source of Investigations}}
+\newcommand{\qedmark}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\topic}[1]{\par\addvspace{11pt}\noindent\textbf{#1}\quad\ignorespaces}
+\newcommand{\heading}[2]{\par\addvspace{12pt}\pdfbookmark[1]{#1}{#2}\noindent{\large\bfseries #1}\par\nobreak\vspace{1pt}}
+\newcommand{\titleblock}{\pdfbookmark[1]{\notetitle}{title}\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries \notetitle\par}\vspace{6pt}
+{\large Sense\par}\vspace{2pt}
+{\small \designation\par}
+\end{center}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .4pt\hfill}}
+\fancyhead[L]{\small\color{link}\shorttitle}
+\fancyhead[R]{\small Sense}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{plain}
+\titleblock
+
+\setlength{\parindent}{2em}
+\noindent\textbf{摘要}\quad
+取一个十进制两位数，将它的个位与十位之和乘以两者之差的绝对值。
+已知这一步会使 \(16\) 与 \(35\) 互换，也会使 \(48\) 回到自身。
+本文从数位之间的关系推导出全部解。我们先用同余排除十位大于个位的情形，
+再将两个数的和写成两种形式，证明互换的两个不同整数的个位必定相邻。
+换用其他进制时，取绝对值可以产生新的互换对，即使要求两个数的数位和相等也是如此。
+
+\heading{1\quad 问题与结论}{question}
+给定一个两位数，将它的个位与十位之和乘以两者之差。连续做两次，能否回到原数？
+设 \(x=10a+b\)，其中 \(1\le a\le9,\ 0\le b\le9\)。按照差的取法，分别定义
+\[
+ D(x)=(a+b)(b-a)=b^2-a^2,\qquad
+ A(x)=(a+b)|b-a|=|b^2-a^2|.
+\]
+Kirkby 在文献 [1] 中提出，按绝对值规则反复计算，哪些初值最终会到达零？
+Brown 在文献 [2] 中画出了两位数的迭代路径，其中已经出现
+\(16\leftrightarrow35\) 和不动点 \(48\)。本文追问，究竟是什么条件决定了这几个数？
+我们只讨论一步或两步回到原数的情形。
+
+\topic{定理 1}设 \(F=D\) 或 \(F=A\)。若 \(x,y\) 均为十进制两位数，则
+\(F(x)=y,\ F(y)=x\) 的全部有序解为
+\[
+               (16,35),\qquad (35,16),\qquad (48,48).
+\]
+
+\heading{2\quad 取绝对值会增加解吗？}{signs}
+设 \(y=10c+d\)。同一个数的两位数字不能相等，否则下一步就得到零。
+若 \(a>b\)，则 \(A(x)\le a^2<10a\le x\)。两步不可能都使数值严格减小。
+因此，若出现新增的互换对，必要时对调 \(x,y\) 后，必有 \(b>a,\ c>d\)。于是
+\begin{equation}
+ b^2=a^2+10c+d,\qquad c^2=10a+b+d^2. \label{eq:mixed}
+\end{equation}
+两式对 \(2\) 取模，得 \(a\equiv b+d\equiv c\pmod2\)。
+由 \(c^2\ge10\) 知 \(c\ge4\)。若 \(c=4\)，则 \(a\) 为正偶数，导致
+\(16=c^2\ge20\)。故 \(c\ge5\)，进而 \(b^2\ge51\)，即 \(b\ge8\)。
+
+因 \(a,c\) 同奇偶，有 \(a^2\equiv c^2\pmod4\)。又因 \(4\mid2a(a-1)\)，由第二式得
+\[
+ b\equiv a^2-2a-d^2\equiv -a^2-d^2\pmod4.
+\]
+平方数模 \(4\) 只能余 \(0\) 或 \(1\)，故 \(b\) 不能为 \(9\)。于是 \(b=8\)，
+且 \(a,d\) 均为偶数。此时 \(a\ge2\)，而 \(c\) 也是偶数，故 \(c\ge6\)。因此
+\[
+                 64=a^2+10c+d\ge4+60+0=64.
+\]
+等号迫使 \((a,c,d)=(2,6,0)\)，代入式 \eqref{eq:mixed} 的第二式却得到 \(36=28\)。
+矛盾。这就排除了绝对值规则可能增加的全部情形。
+\newpage
+\heading{3\quad 两个不同的数，个位为什么恰好相差 1？}{pair}
+现在两种规则都归结为
+\begin{equation}
+   b^2-a^2=10c+d,\qquad d^2-c^2=10a+b. \label{eq:signed}
+\end{equation}
+特别地，\(b>a,\ d>c\)，且 \(b,d\ge4\)。先设 \(x\ne y\)，不妨令 \(b\ge d\)。
+
+关键在于把 \(x+y\) 算两次。从 \(x\) 出发，这个和是 \(10a+b+b^2-a^2\)。
+从 \(y\) 出发，只需把其中的 \(a,b\) 换成 \(c,d\)。分别对十位数字配方，得到
+\[
+ b(b+1)+25-(a-5)^2=d(d+1)+25-(c-5)^2.
+\]
+移项并因式分解，得到
+\begin{equation}
+ \boxed{\ (b-d)(b+d+1)=(a-5)^2-(c-5)^2.\ } \label{eq:key}
+\end{equation}
+这个等式把个位和十位分到了两边。右边至多为 \(16\)，两个个位只要相差至少 \(2\)，
+左边就会超过 \(16\)。
+
+先看 \(b=d\)。式 \eqref{eq:key} 迫使 \(a=c\) 或 \(a+c=10\)。前者与 \(x\ne y\) 矛盾。
+对于后者，由式 \eqref{eq:signed} 和 \(b=d\) 得
+\[
+ 10(a+c)=d(d-1)+c(10-c)\le72+25=97,
+\]
+达不到 \(100\)。另一方面，若 \(b-d\ge2\)，则式 \eqref{eq:key} 左边至少为
+\(2(6+4+1)=22\)，也不可能。故两个个位恰好相差 \(1\)，即
+\[
+                              b=d+1.
+\]
+代回式 \eqref{eq:key}，得到
+\[
+                   (a-5)^2=2b+(c-5)^2\ge10.
+\]
+又 \(1\le a\le8\)，只有 \(a=1\) 能使上式成立。于是
+\[
+                       2b+(c-5)^2=16.
+\]
+这表明 \(c-5\) 为偶数，其平方为 \(4\) 的倍数，故 \(b\) 为偶数，\(d=b-1\) 为奇数。
+此时 \(c,d\) 都是奇数。任意奇数的平方除以 \(8\) 都余 \(1\)，因此
+\[
+                   8\mid d^2-c^2=x,\qquad 10\le x\le19.
+\]
+十位为 \(1\) 的两位数中，\(8\) 的倍数只有 \(16\)。另一个数及其返回关系随即确定。
+\[
+                  6^2-1^2=35,\qquad 5^2-3^2=16.
+\]
+
+\heading{4\quad 唯一的不动点}{fixed}
+若 \(x=y\)，将 \(10a+b\) 写成 \(11a+(b-a)\)，则原等式可化为
+\[
+                     (b-a)(a+b-1)=11a.
+\]
+由于 \(1\le b-a\le8\)，素数 \(11\) 只能整除第二个因子。又 \(0<a+b-1<22\)，
+故 \(a+b=12\)。代回可得 \(b-a=a\)，解得 \(a=4,\ b=8\)。
+反过来，\(8^2-4^2=48\)。定理 1 得证。\qedmark
+\newpage
+\heading{5\quad 换一种进制，要求两个数的数位和相等}{bases}
+\(16\) 和 \(35\) 的数位和分别为 \(7\) 与 \(8\)。如果要求两个数的数位和相等，
+又会得到怎样的互换对？设进制 \(B\ge2\)，两数 \(x=Ba+b,\ y=Bc+d\) 的数位
+均合法，且 \(1\le a<c\)。按原来的数位公式定义 \(D_B,A_B\)。
+令 \(H=B-1,\ S=a+b=c+d\)，则
+\[
+            x=Ha+S,\qquad y=Hc+S,\qquad D_B(x)=S(S-2a).
+\]
+
+\topic{命题 2}在数位和相等的条件下，带符号规则存在不同两位数的互换对，当且仅当
+\(B=4r-1\)，其中 \(r\ge4\) 为整数。无序互换对共有 \(\lfloor(r-2)/2\rfloor\) 组。
+改用绝对值规则后，对每个给定的 \(B,S\)，至多增加一组。特别地，若 \(S=B-1\)，
+则恰有一组新增解的充要条件为 \(B=5k+4\)，其中整数 \(k\ge1\)。
+
+\topic{证明}在带符号规则下，把 \(y-x\) 写成两种形式，得
+\(H(c-a)=2S(c-a)\)。由 \(c>a\) 可知 \(H=2S\)。
+于是 \(y=S(S-2a)\) 化为 \(2(a+c)=S-1\)。令 \(r=a+c+1\)，得
+\[
+ B=4r-1,\qquad a+c=r-1,\qquad b=2r-1-a,\qquad d=2r-1-c.
+\]
+反过来，每一组满足上式的 \(1\le a<c\) 都给出合法的数位，并且满足互换关系。
+可取的 \(a\) 恰为 \(1\le a\le\lfloor(r-2)/2\rfloor\) 的所有整数。
+例如，十五进制下有 \((16)_{15}\leftrightarrow(25)_{15}\)。
+更一般地，令 \(r=2n+2\) 可知，对每个整数 \(n\ge1\)，在 \(8n+7\) 进制下，带符号规则恰有 \(n\) 组数位和相等的互换对。
+
+现在改取绝对值。由于 \(x<y\)，必有 \(b>a\)，否则 \(A_B(x)\le a^2<Ba\)。
+所以新增解必满足 \(c>d\)。将 \(b=S-a,\ d=S-c\) 代入后，两个互换方程化为
+\begin{equation}
+ 2Sa+Hc=S(S-1),\qquad -Ha+2Sc=S(S+1). \label{eq:linear}
+\end{equation}
+系数行列式 \(4S^2+H^2\) 恒正，故对给定的 \(B,S\)，至多得到一组解。
+特别地，若 \(S=H\)，两式同除以 \(S\)，得 \(2a+c=S-1,\ 2c-a=S+1\)。
+令 \(k=a\)，解得
+\[
+ B=5k+4,\qquad (a,b)=(k,4k+3),\qquad(c,d)=(3k+2,2k+1).
+\]
+对每个整数 \(k\ge1\)，上述四个数位均合法，且满足式 \eqref{eq:linear} 与
+\(b>a,\ c>d\)。这就证明了充分性。\qedmark
+
+取 \(k=1\)，就能看出这族解与原问题的联系。
+\[
+ (17)_9=16,\quad(53)_9=48,\qquad 7^2-1^2=48,\quad 5^2-3^2=16.
+\]
+十进制下分属两个循环的 \(16\) 和 \(48\)，换成九进制写法后恰好互换。
+
+\heading{参考文献与形式化验证}{references}
+\begingroup\small
+\noindent[1] D. Kirkby, \Kirkby, Investigation Bank Books 4, Eigen Publications,
+Sheffield (1986), investigation 5, p.~5.\par
+\noindent[2] I. C. Brown, \Brown, \emph{Mathematics in School}
+\textbf{20}(3) (1991), 12--13.\par
+\noindent\textbf{形式化验证}\quad 定理 1 和命题 2 均已用 Lean 4.37.1 验证。证明源码与复核步骤见\\
+\repo。\par
+\noindent\textbf{署名说明}\quad Sense 为本次合作的公开署名。问题由人类合作者提出，
+OpenAI Codex 参与推导、形式化与撰写。本文为预印本。
+\endgroup
+\end{document}

@@ -1,0 +1,6 @@
+name = "digitSquares"
+version = "1.0.0"
+defaultTargets = ["DigitSquares"]
+
+[[lean_lib]]
+name = "DigitSquares"
